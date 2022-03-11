@@ -1,11 +1,11 @@
 # Browser Cryptography
 One of the issues with developing SecureBin was navigating how to achieve our goal of security without compromising the system with a poor implementation. This led us like most software engineers to Stack Overflow which was filled with conflicting opinions on the usefulness of JavaScript Cryptography.
 
-## The State of Javascript Cryptography
-There are two competing trains of thought on Javascript cryptography. It is either useless or provides another way to tackle security.
+## The State of JavaScript Cryptography
+There are two competing trains of thought on JavaScript cryptography. It is either useless or provides another way to tackle security.
 
 ### Against
-The main argument against is how to ensure that the Javascript code being used is not modified in transit via a man-in-the-middle attack. In fact, a malicious actor would only need to insert a `<Script>` tag in order to compromise the security of the system [1]. Other arguments focus on a lack of native primitives for cryptography, although that is no longer the case with the development of Web Crypto [2].
+The main argument against is how to ensure that the JavaScript code being used is not modified in transit via a man-in-the-middle attack. In fact, a malicious actor would only need to insert a `<Script>` tag in order to compromise the security of the system [1]. Other arguments focus on a lack of native primitives for cryptography, although that is no longer the case with the development of Web Crypto [2].
 
 ### In Favor of
 While Java Script Cryptographic will not provide security if the network or server is compromised, it does provide security for local services like extensions which do not need to worry about man-in-the-middle attacks [3].
