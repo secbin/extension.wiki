@@ -1,18 +1,21 @@
 # Browser Cryptography
-One of the issue with developing secureBin was navigating how to achive our goal of security without compromising the system with a poor implementation. This led us like most software engineers to stack overflow which was filled with conflicting opinions on the userfullness of JavaScript Cryptography.
+One of the issues with developing SecureBin was navigating how to achieve our goal of security without compromising the system with a poor implementation. This led us like most software engineers to stack overflow which was filled with conflicting opinions on the usefulness of JavaScript Cryptography.
 
 ## The State of Javascript Cryptography
-There are two competing trains of thought on Javascript cryptography. It either usless or it provides another way to tackle security.
+There are two competing trains of thought on Javascript cryptography. It is either useless or provides another way to tackle security.
 
 ### Against
-The main argeument against is how to ensure that the javascript code being used is not modified in transit via a man in the middle attack. In fact, a malicious actor would only need to insert a `<Script>` tag in order to compromise the security of the system [1]. Another arguments focus on a lack of native primitives for cryptography, although that is no longer the case with the development of Web Crypto [2].
+The main argument against is how to ensure that the Javascript code being used is not modified in transit via a man-in-the-middle attack. In fact, a malicious actor would only need to insert a `<Script>` tag in order to compromise the security of the system [1]. Other arguments focus on a lack of native primitives for cryptography, although that is no longer the case with the development of Web Crypto [2].
 
 ### In Favor of
-While Java Script Cryptographic will not provide security if the network or server is compromised, it does provide security for local services like extensions which do not need to worry about man in the middle attacks [3].
+While Java Script Cryptographic will not provide security if the network or server is compromised, it does provide security for local services like extensions which do not need to worry about man-in-the-middle attacks [3].
 
 
 ## Using JS Crypto Safely
-To midigate the issue of JS transmission we developed secureBin as a local extentions which uses open source cryptography libaries to entcrypt user data locally. SecurBin is open source and can be examined by anyone to validate the security of the system.
+To mitigate the issue of JS transmission we developed SecureBin as a local extension that uses open-source cryptography libraries to encrypt user data locally. SecureBin is open source and can be examined by anyone to validate the security of the system.
+
+## SecureBin
+SecureBin interfaces with PasteBin, a popular web-based clipboard. Users can type in text and have it automatically encrypted using an algorithm of their choice. Users can gain access to the ciphertext on another device by providing a decryption key and a PasteBin URL, which will then decrypt the plaintext to the user. In addition to typing text, a user can also choose to encrypt text locally by selecting it on their page and right-clicking.  
 
 
 [1] https://web.archive.org/web/20160305004110/https://www.nccgroup.trust/us/about-us/newsroom-and-events/blog/2011/august/javascript-cryptography-considered-harmful/ <br>
