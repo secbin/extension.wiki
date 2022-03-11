@@ -1,5 +1,5 @@
 # Browser Cryptography
-One of the issues with developing SecureBin was navigating how to achieve our goal of security without compromising the system with a poor implementation. This led us like most software engineers to stack overflow which was filled with conflicting opinions on the usefulness of JavaScript Cryptography.
+One of the issues with developing SecureBin was navigating how to achieve our goal of security without compromising the system with a poor implementation. This led us like most software engineers to Stack Overflow which was filled with conflicting opinions on the usefulness of JavaScript Cryptography.
 
 ## The State of Javascript Cryptography
 There are two competing trains of thought on Javascript cryptography. It is either useless or provides another way to tackle security.
