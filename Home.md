@@ -7,7 +7,23 @@ The goal of secureBin is to provide an extra level of privacy with 3rd party ser
 ## Disclaimer 
 secureBin is not designed to protect against those with physical access to your computer. Due to the nature of extension storage in Chrome, any data that is stored in the extensions history or settings tab are stored unencrypted.
 
+## Security Overview
+secureBin is build upon the open source [Forge Crypto Library](https://github.com/digitalbazaar/forge).
 
+### Encryption Modes:
+secureBin supports three modes of AES symmetric encryption:
+* CBC (Default)
+* CTR
+* GCM
+
+Supported key lengths are: 128, 192, 256
+
+### Usage
+
+When encrypting to PasteBin or Clipboard, users can select to enter their own password or receive a randomly generated encryption key. If a user supplies a password, it will be used along with a randomly generated 128 byte salt to derived a key using [PKCS5/PBKDF2](https://www.ietf.org/rfc/rfc2898.txt).
+![Encryption Prompt screen](https://raw.githubusercontent.com/fairhurt/securebin/ui/images/encrypt_%20prompt.png)
+
+ 
 ## Design Decisions
 ### Browser Cryptography
 One of the issues with developing SecureBin was navigating how to achieve our goal of security without compromising the system with a poor implementation. This led us like most software engineers to Stack Overflow which was filled with conflicting opinions on the usefulness of JavaScript Cryptography.
