@@ -21,9 +21,24 @@ Supported key lengths are: 128, 192, 256
 ### Usage
 
 When encrypting to PasteBin or Clipboard, users can select to enter their own password or receive a randomly generated encryption key. If a user supplies a password, it will be used along with a randomly generated 128 byte salt to derived a key using [PKCS5/PBKDF2](https://www.ietf.org/rfc/rfc2898.txt).
-![Encryption Prompt screen](https://raw.githubusercontent.com/fairhurt/securebin/ui/images/encrypt_%20prompt.png)
 
- 
+<img width="300" src="https://raw.githubusercontent.com/fairhurt/securebin/ui/images/encrypt_%20prompt.png" alt="Encryption Prompt screen">
+
+After Encryptions, the following cipher text will be generated and displayed to the user.
+
+<img width="300" src="https://raw.githubusercontent.com/fairhurt/securebin/ui/images/cipher_text.png" alt="Resulting Cipher text">
+
+What is public?
+* Cipher Text
+* Encryption Mode
+* IV
+* Tag (Only with GCM Mode)
+* Salt (Only with Password Encryption)
+* Key Length (Only with Password Encryption)
+
+What Is private?
+* Key 
+
 ## Design Decisions
 ### Browser Cryptography
 One of the issues with developing SecureBin was navigating how to achieve our goal of security without compromising the system with a poor implementation. This led us like most software engineers to Stack Overflow which was filled with conflicting opinions on the usefulness of JavaScript Cryptography.
