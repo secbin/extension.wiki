@@ -1,32 +1,45 @@
 # What is secureBin?
-SecureBin is a Google Chrome Extension that interfaces with PasteBin, a popular web-based clipboard. Users can type in text and have it automatically encrypted using an algorithm of their choice. Users can gain access to the ciphertext on another device by providing a decryption key and a PasteBin URL, which will then decrypt the plaintext to the user. In addition to typing text, a user can also choose to encrypt text locally by selecting it on their page and right-clicking.  
+SecureBin is a Google Chrome Extension that interfaces with PasteBin, a popular web-based clipboard. Users can type in text and have it automatically encrypted using an algorithm of their choice. Users can gain access to the ciphertext on another device by providing a decryption key and a PasteBin URL, which will then decrypt the plaintext to the user. In addition to typing text, a user can also choose to encrypt text locally by selecting it on their page and right-clicking.
+
+<img width="640" src="https://raw.githubusercontent.com/wiki/secbin/extension/images/hero_v2.png" alt="SecureBin v2 panel open over a webpage">
 
 ## Goal
 The goal of secureBin is to provide an extra level of privacy with 3rd party services you may use. We have natively integrated the PasteBin api to allow users to quickly upload and share encrypted text. Users also have the ability to encrypt text to their clipboard and share it with other 3rd party services like WhatsApp, Email, Etc.
 
-## Disclaimer 
+## What's new in v2
+Version 2 is a complete rewrite of the extension (React 19, TypeScript, Vite):
+
+* A real code editor (CodeMirror 6) with syntax highlighting and automatic language detection
+* Paste metadata controls — title, format, expiry, and public/unlisted visibility
+* An in-page panel injected into any website (toolbar click or right-click → "Open in Editor"), plus quick-post for a selection
+* Unified history of pastes, encryptions, and drafts; connect your PasteBin account to manage cloud pastes
+* Light and dark themes, keyboard shortcuts (⌘/Ctrl+Enter to send, ⌘/Ctrl+Shift+E to toggle encryption)
+* Encryption moved from the Forge library to the browser's native Web Crypto API
+
+## Disclaimer
 secureBin is not designed to protect against those with physical access to your computer. Due to the nature of extension storage in Chrome, any data that is stored in the extensions history or settings tab are stored unencrypted.
 
 ## Security Overview
-secureBin is build upon the open source [Forge Crypto Library](https://github.com/digitalbazaar/forge).
+secureBin v2 is built on the browser's native [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) (`crypto.subtle`) — all encryption and decryption happens locally, in your browser. Earlier versions used the open source [Forge Crypto Library](https://github.com/digitalbazaar/forge).
 
 ### Encryption Modes:
-secureBin supports three modes of AES symmetric encryption:
-* CBC (Default)
+secureBin supports AES symmetric encryption in two modes for new content:
+* GCM (Default — authenticated encryption)
 * CTR
-* GCM
 
-Supported key lengths are: 128, 192, 256
+Supported key lengths are: 128, 192, 256.
+
+Ciphertexts created with CBC in earlier versions can still be decrypted, but CBC is no longer offered for new encryptions because it lacks an authentication tag and is vulnerable to padding-oracle attacks.
 
 ### Usage
 
-When encrypting to PasteBin or Clipboard, users can select to enter their own password or receive a randomly generated encryption key. If a user supplies a password, it will be used along with a randomly generated 128 byte salt to derived a key using [PKCS5/PBKDF2](https://www.ietf.org/rfc/rfc2898.txt).
+When encrypting, users receive a randomly generated passkey or can enter their own. The passkey is used along with a randomly generated 128-bit salt to derive a key using [PKCS5/PBKDF2](https://www.ietf.org/rfc/rfc2898.txt) (SHA-256).
 
-<img width="300" src="https://raw.githubusercontent.com/fairhurt/securebin/ui/images/encrypt_%20prompt.png" alt="Encryption Prompt screen">
+<img width="300" src="https://raw.githubusercontent.com/wiki/secbin/extension/images/encrypt_dialog_v2.png" alt="Encryption Prompt screen">
 
-After Encryptions, the following cipher text will be generated and displayed to the user.
+After Encryption, the following cipher text will be generated and displayed to the user.
 
-<img width="300" src="https://raw.githubusercontent.com/fairhurt/securebin/ui/images/cipher_text.png" alt="Resulting Cipher text">
+<img width="300" src="https://raw.githubusercontent.com/wiki/secbin/extension/images/result_v2.png" alt="Resulting cipher text with Pastebin link and passkey">
 
 What is public?
 * Cipher Text
@@ -37,7 +50,7 @@ What is public?
 * Key Length (Only with Password Encryption)
 
 What Is private?
-* Key 
+* Key
 
 ## Design Decisions
 ### Browser Cryptography
@@ -54,7 +67,7 @@ While JavaScript Cryptographic will not provide security if the network or serve
 
 
 ### Using JS Crypto Safely
-To mitigate the issue of JS transmission we developed SecureBin as a local extension that uses open-source cryptography libraries to encrypt user data locally. SecureBin is open source and can be examined by anyone to validate the security of the system.
+To mitigate the issue of JS transmission we developed SecureBin as a local extension that encrypts user data locally. Since v2 the cryptography itself is the browser's own Web Crypto implementation rather than a bundled JavaScript library, which removes the crypto code from the extension bundle entirely. SecureBin is open source and can be examined by anyone to validate the security of the system.
 
 
 
