@@ -9,6 +9,7 @@ The goal of secureBin is to provide an extra level of privacy with 3rd party ser
 ## What's new in v2
 Version 2 is a complete rewrite of the extension (React 19, TypeScript, Vite):
 
+* Works as a full Pastebin client even without encryption — posting, formats, expiry, visibility, and account management (the official Pastebin extension is no longer on the Chrome Web Store)
 * A real code editor (CodeMirror 6) with syntax highlighting and automatic language detection
 * Paste metadata controls — title, format, expiry, and public/unlisted visibility
 * An in-page panel injected into any website (toolbar click or right-click → "Open in Editor"), plus quick-post for a selection
